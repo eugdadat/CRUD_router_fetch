@@ -8,22 +8,48 @@ function Lista({contacts, setContacts}){
     const [newPhone, setNewPhone] = useState("")
 
     const handleSave = (id) => {
-        setContacts(
-            contacts.map((c) => (
-                c.id === id ? {...c, name: newName, phone: newPhone} : c
-            ))
-        )
-        setEditingId(null)
+        try {
+            if (!newName.trim() || !newPhone.trim()) {
+                throw new Error("Preencha todos os campos para editar");
+            }
+
+            setContacts(
+                contacts.map((c) => (
+                    c.id === id ? {...c, name: newName, phone: newPhone} : c
+                ))
+            )
+            setEditingId(null)
+            setNewName("")
+            setNewPhone("")
+            
+        } catch (error) {
+            console.log("Erro ao salvar:", error.message);
+            alert(error.message);
+        }
     }
 
     const handleEdit = (contact) => {
-        setEditingId(contact.id);
-        setNewName(contact.name);
-        setNewPhone(contact.phone)
+        try {
+            setEditingId(contact.id);
+            setNewName(contact.name);
+            setNewPhone(contact.phone);
+        } catch (error) {
+            console.log("Erro ao editar:", error.message);
+        }
     }   
 
     const handleDelete = (id) => {
-        setContacts(contacts.filter((c) => c.id !== id))
+        try {
+            if (!window.confirm("Tem certeza que deseja deletar este contato?")) {
+                return;
+            }
+            
+            setContacts(contacts.filter((c) => c.id !== id))
+            
+        } catch (error) {
+            console.log("Erro ao deletar:", error.message);
+            alert("Erro ao deletar contato");
+        }
     }
 
     return(

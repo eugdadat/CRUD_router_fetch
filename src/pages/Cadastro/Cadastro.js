@@ -9,11 +9,21 @@ function Cadastro({contacts, setContacts}){
     const handleSubmit = (e) => {
         e.preventDefault();
 
-        const newContact = {id: Date.now(), name, phone}
+        try {
+            if (!name || !phone) {
+                throw new Error("Preencha todos os campos");
+            }
 
-        setContacts([...contacts, newContact])
-        setName("");
-        setPhone("");
+            const newContact = {id: Date.now(), name, phone}
+            setContacts([...contacts, newContact])
+            
+            setName("");
+            setPhone("");
+
+        } catch (error) {
+            console.log("Erro no cadastro:", error.message);
+            alert(error.message);
+        }
     }
 
     return(
